@@ -149,13 +149,26 @@ This project delivers an **empirically proven, production-grade GraphRAG platfor
 - **Pareto-Optimal Dispatch:** Routes queries to the optimal pipeline (P1 vs P2 vs P3), capturing maximum accuracy while cutting total token consumption by **over 30%**.
 
 ### 🛡️ Production Engineering Safety & Invariants
-- **Mathematical Token Invariants:** Verified on every execution:  
-  $\text{total\_tokens} = \text{llm\_input\_tokens} + \text{llm\_output\_tokens}$ and $\text{context\_tokens} \le \text{llm\_input\_tokens}$.
-- **Zero Ground-Truth Leakage:** Evaluation harnesses and holdout generation run strictly blinded with zero access to ground truth answers.
+
+- **Mathematical Token Invariants:** Verified on every execution:
+
+  \[
+  \text{total\_tokens} = \text{llm\_input\_tokens} + \text{llm\_output\_tokens}
+  \]
+
+  and
+
+  \[
+  \text{context\_tokens} \leq \text{llm\_input\_tokens}
+  \]
+
+- **Zero Ground-Truth Leakage:** Evaluation harnesses and holdout generation run strictly blinded, with zero access to ground-truth answers.
+
 - **Verifiable Substring Citations:** Every generated citation includes an exact, non-empty excerpt verified against the cited TigerGraph chunk text.
 
 ### ⏱️ Temporal Fact Modeling & Supersession Subsystem
-- Located in [`src/temporal/`](src/temporal/): Detects and resolves retroactive Olympic status changes (e.g., medal stripped due to anti-doping violations, retroactive medal reallocation) using deterministic policy priority rules with uncertainty calibration.
+
+- Located in [`src/temporal/`](src/temporal/): Detects and resolves retroactive Olympic status changes (e.g., medals stripped due to anti-doping violations and retroactive medal reallocation) using deterministic policy-priority rules with uncertainty calibration.
 
 ### 🖥️ Full-Stack User Interfaces & Developer Tooling
 - **Streamlit Analytics Dashboard:** 5 interactive tabs for pipeline comparison, live graph telemetry, agent trace deliberation, and benchmark visualization.
